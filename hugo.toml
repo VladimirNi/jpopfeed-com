@@ -1,0 +1,42 @@
+baseURL = 'https://www.jpopfeed.com/'
+title = 'JpopFEED.com'
+theme = 'my-theme'
+
+defaultContentLanguage = 'en'
+enableRobotsTXT = true  # Включает генерацию robots.txt
+
+[pagination]
+  pagerSize = 10
+
+[markup]
+  [markup.tableOfContents]
+    startLevel = 3
+    endLevel = 4
+    ordered = false
+
+# === ВОТ БЛОК, КОТОРЫЙ Я ДОБАВИЛ ===
+[params]
+  description = "JpopFEED.com!"
+# === КОНЕЦ БЛОКА ===
+
+[languages]
+  [languages.en]
+    languageName = 'English'
+    languageCode = 'en-en'
+    contentDir = 'content/en'
+    weight = 1
+    [languages.en.params]
+      flag = 'EN'
+    [languages.en.menu]
+      [[languages.en.menu.main]]
+        name = "Home"
+        url = "/"
+        weight = 10
+      [[languages.en.menu.main]]
+        name = "All Posts"
+        url = "/posts/"
+        weight = 20
+
+[imaging]
+  # Устанавливаем качество по умолчанию для JPG и WebP на 90% (вместо 75%)
+  quality = 90

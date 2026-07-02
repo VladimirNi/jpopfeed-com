@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode }}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    {{/* Разрешаем Гуглу показывать большие превью */}}
+    <meta name="robots" content="max-image-preview:large" />
+
+    <title>{{ .Title }} | {{ .Site.Title }}</title>
+
+    {{/* Логика описания (Description) */}} {{ $desc := "" }} {{ if .IsHome }}
+    {{ $desc = .Site.Params.description }} {{ else if .Params.description }} {{
+    $desc = .Params.description }} {{ else }} {{ $desc = .Summary }} {{ end }}
+    <meta name="description" content="{{ $desc | plainify | truncate 160 }}" />
+
+    {{/* Мета-теги для соцсетей (Facebook, Twitter, Telegram) */}} {{ template
+    "_internal/opengraph.html" . }} {{ template "_internal/twitter_cards.html" .
+    }}
+
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+
+    {{/* Подключение стилей */}} {{ $style := resources.Get "css/main.css" |
+    resources.Minify }}
+    <link rel="stylesheet" href="{{ $style.Permalink }}" />
+  </head>
+  <body>
+    {{/* Шапка на всю ширину (для sticky эффекта) */}}
+    <header class="site-header">
+      {{ partial "header.html" . }} {{/* Меню теперь будет вызываться внутри
+      header.html или через JS, но физически оно должно быть в DOM. Оставим его
+      здесь, но скроем CSS-ом по умолчанию */}}
+      <div id="mobile-menu-overlay" class="hidden">
+        {{ partial "menu.html" . }}
+      </div>
+    </header>
+
+    {{/* Контент в контейнере 700px */}}
+    <div class="wrapper">
+      <main>{{ block "main" . }}{{ end }}</main>
+      <footer class="site-footer">{{ partial "footer.html" . }}</footer>
+    </div>
+
+    {{/* Подключение скриптов */}} {{ $js := resources.Get "js/main.js" |
+    resources.Minify }}
+    <script src="{{ $js.Permalink }}" defer></script>
+  </body>
+</html>

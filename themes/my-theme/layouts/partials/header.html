@@ -1,0 +1,59 @@
+<div class="header-grid">
+  {{/* 1. СЛЕВА: Бургер-меню */}}
+  <div class="header-left">
+    <button id="burger-btn" aria-label="Menu" onclick="toggleMenu()">
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  {{/* 2. ЦЕНТР: Логотип */}}
+  <div class="header-center">
+    <a href="{{ .Site.Home.Permalink }}" class="logo-link">
+      {{/* Если есть картинка */}}
+      <img src="/images/logo.webp" alt="{{ .Site.Title }}" class="logo-img" />
+      {{/* Если картинки нет, можно раскомментировать текст:
+      <span>{{ .Site.Title }}</span>
+      */}}
+    </a>
+  </div>
+
+  {{/* 3. СПРАВА: Поиск (+ Языки, если нужно) */}}
+  <div class="header-right">
+    <a href="/search/" aria-label="Search">
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+    </a>
+
+    {{/* Если нужно оставить языки справа рядом с лупой, вставьте код
+    переключателя сюда */}}
+  </div>
+</div>
+
+<script>
+  function toggleMenu() {
+    const menu = document.getElementById("mobile-menu-overlay");
+    menu.classList.toggle("hidden");
+    menu.classList.toggle("visible");
+    document.body.classList.toggle("no-scroll"); // Чтобы фон не скроллился
+  }
+</script>

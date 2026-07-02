@@ -1,0 +1,13 @@
+{{/* Меню теперь просто выводит список ссылок, так как кнопка открытия находится
+в header.html */}}
+<nav class="site-menu">
+  {{ if .Site.Menus.main }}
+  <ul>
+    {{ range .Site.Menus.main }}
+    <li>
+      <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+    </li>
+    {{ end }}
+  </ul>
+  {{ end }}
+</nav>
